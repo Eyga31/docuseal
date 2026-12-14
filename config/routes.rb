@@ -26,7 +26,6 @@ Rails.application.routes.draw do
   namespace :api, defaults: { format: :json } do
     post 'templates/pdf', to: 'rose_templates_pdf#create' # Ajout Agence Rose
     resource :user, only: %i[show]
-    resources :submitter_form_views, only: %i[create]
     resources :submitters, only: %i[index show update]
     resources :submissions, only: %i[index show create update destroy] do
       resources :documents, only: %i[index], controller: 'submission_documents'
